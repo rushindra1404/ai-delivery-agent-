@@ -1,0 +1,64 @@
+Autonomous Delivery Agent
+This project implements a delivery agent that navigates a 2D grid environment using various search algorithms.
+
+Features
+Environment Model: Models static obstacles, varying terrain costs, and dynamic moving obstacles.
+
+Search Algorithms:
+
+Uninformed: Breadth-First Search (BFS), Uniform-Cost Search (UCS).
+
+Informed: A* Search with an admissible Manhattan distance heuristic.
+
+Local Search: A simple hill-climbing strategy for rapid dynamic replanning.
+
+Dynamic Replanning: Includes a proof-of-concept simulation showing the agent replanning its path when faced with unexpected obstacles.
+
+How to Run
+Prerequisites
+Python 3.6+ (no external libraries required)
+
+Command Line Interface (CLI)
+The agent can be run from the command line with the following syntax:
+
+python delivery_agent.py <map_file> <start_x> <start_y> <goal_x> <goal_y> <algorithm> [--dynamic]
+
+<map_file>: The path to one of the provided map files (e.g., map_small.txt).
+
+<start_x>, <start_y>: The starting coordinates of the agent.
+
+<goal_x>, <goal_y>: The goal coordinates for the delivery.
+
+<algorithm>: The search algorithm to use. Choose from bfs, ucs, a_star, or local_search.
+
+--dynamic (optional): Use this flag with A* or local search to run the dynamic replanning simulation on the map_dynamic.txt file. This demonstrates the agent reacting to unexpected obstacles.
+
+Example Usage
+*Run A on a small, static map:**
+
+python delivery_agent.py map_small.txt 0 0 4 4 a_star
+
+Run the dynamic replanning demo on a dynamic map:
+
+python delivery_agent.py map_dynamic.txt 0 0 9 9 a_star --dynamic
+
+Map File Format
+The grid maps are plain text files with the following structure:
+
+Dimensions: A single line with two integers: width height.
+
+Grid Costs: height lines, each containing width space-separated integers representing the movement cost of each cell. A value of -1 indicates a static obstacle.
+
+Dynamic Obstacles (Optional): A section starting with the line DYNAMIC_OBSTACLES, followed by lines for each moving obstacle. Each line contains: id start_x start_y path_x1 path_y1 path_x2 path_y2....
+
+Provided Maps
+map_small.txt: A simple 5x5 grid.
+
+map_medium.txt: A larger 10x10 grid with varied terrain.
+
+map_large.txt: A 20x20 grid with obstacles.
+
+map_dynamic.txt: A 10x10 grid with scheduled moving obstacles to test dynamic replanning.
+
+Reproducibility and Testing
+To ensure reproducibility, the code includes a main function that demonstrates how to run each planner and log the results. The dynamic replanning demo provides a clear log of the agent's actions and replanning events.
